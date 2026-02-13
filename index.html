@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de San Valentín Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Estrellas de fondo */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        /* Controles de música */
+        .music-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 107, 157, 0.9);
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.5);
+            display: none;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(200px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .music-controls.visible {
+            display: flex;
+        }
+        
+        .music-icon {
+            font-size: 24px;
+            animation: musicPulse 1s infinite ease-in-out;
+        }
+        
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .music-button {
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .music-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .volume-slider {
+            width: 80px;
+            height: 4px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .volume-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Contenedor del sobre */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+        
+        .envelope-wrapper.opened {
+            cursor: default;
+        }
+        
+        .envelope-wrapper.opened:hover {
+            transform: scale(1);
+        }
+        
+        /* Sobre */
+        .envelope {
+            width: 350px;
+            height: 250px;
+            position: relative;
+            transition: all 1s ease;
+        }
+        
+        .envelope-base {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c73866 100%);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.4);
+        }
+        
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
+            border-top: 150px solid #ff8fb3;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top center;
+            transition: transform 1.5s ease;
+            z-index: 3;
+        }
+        
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        
+        .envelope-back {
+            width: 0;
+            height: 0;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
+            border-bottom: 150px solid #e85d8a;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        /* Corazón en el sobre */
+        .envelope-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            color: white;
+            z-index: 2;
+            animation: heartbeat 1.5s infinite ease-in-out;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        .click-instruction {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1em;
+            animation: pulse 2s infinite;
+            white-space: nowrap;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        .envelope-wrapper.opened .click-instruction {
+            display: none;
+        }
+        
+        /* Tarjeta dentro del sobre */
+        .card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, 0%);
+            background: white;
+            max-width: 600px;
+            width: 90vw;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(255, 105, 180, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 1.5s ease;
+            z-index: 10;
+        }
+        
+        .envelope-wrapper.opened .card {
+            opacity: 1;
+            pointer-events: all;
+            transform: translate(-50%, -50%);
+        }
+        
+        .envelope-wrapper.opened .envelope {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c73866 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .card-header::before {
+            content: '♥';
+            position: absolute;
+            font-size: 200px;
+            color: rgba(255, 255, 255, 0.1);
+            top: -50px;
+            left: -30px;
+            transform: rotate(-15deg);
+        }
+        
+        .card-header h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .card-header p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.2em;
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+            animation: fadeInDown 1s ease 0.2s both;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Contador de días */
+        .counter-section {
+            background: linear-gradient(135deg, #fff5f9 0%, #ffe9f3 100%);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 107, 157, 0.2);
+            animation: fadeIn 1s ease 0.5s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .counter-title {
+            color: #c73866;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .counter-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .counter-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.2);
+            min-width: 80px;
+        }
+        
+        .counter-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff6b9d;
+            display: block;
+        }
+        
+        .counter-label {
+            font-size: 0.9em;
+            color: #c73866;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        
+        /* Corazones flotantes en la tarjeta */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 107, 157, 0.6);
+            animation: floatUp 8s infinite ease-in-out;
+        }
+        
+        .floating-heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .floating-heart:nth-child(2) { left: 25%; animation-delay: 1.5s; }
+        .floating-heart:nth-child(3) { left: 40%; animation-delay: 3s; }
+        .floating-heart:nth-child(4) { left: 55%; animation-delay: 4.5s; }
+        .floating-heart:nth-child(5) { left: 70%; animation-delay: 6s; }
+        .floating-heart:nth-child(6) { left: 85%; animation-delay: 7.5s; }
+        
+        @keyframes floatUp {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg) scale(0.5);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+                transform: translateX(30px) rotate(360deg) scale(1);
+            }
+        }
+        
+        .card-body {
+            padding: 40px;
+            position: relative;
+            max-height: 400px;
+            overflow-y: auto;
+            animation: fadeIn 1s ease 0.7s both;
+        }
+        
+        .card-body::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .card-body::-webkit-scrollbar-track {
+            background: #ffe9f3;
+            border-radius: 10px;
+        }
+        
+        .card-body::-webkit-scrollbar-thumb {
+            background: #ff6b9d;
+            border-radius: 10px;
+        }
+        
+        .message {
+            color: #4a4a4a;
+            font-size: 1.05em;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .message p {
+            margin-bottom: 18px;
+            animation: fadeInUp 0.8s ease both;
+        }
+        
+        .message p:nth-child(1) { animation-delay: 0.9s; }
+        .message p:nth-child(2) { animation-delay: 1s; }
+        .message p:nth-child(3) { animation-delay: 1.1s; }
+        .message p:nth-child(4) { animation-delay: 1.2s; }
+        .message p:nth-child(5) { animation-delay: 1.3s; }
+        .message p:nth-child(6) { animation-delay: 1.4s; }
+        .message p:nth-child(7) { animation-delay: 1.5s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #c73866;
+            font-size: 1.2em;
+            margin-top: 30px;
+            font-weight: bold;
+            animation: fadeInUp 0.8s ease 1.6s both;
+        }
+        
+        .card-footer {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            padding: 20px;
+            text-align: center;
+            color: #c73866;
+            font-style: italic;
+            border-top: 2px solid rgba(255, 107, 157, 0.2);
+            border-radius: 0 0 20px 20px;
+            animation: fadeIn 1s ease 1.7s both;
+        }
+        
+        @media (max-width: 600px) {
+            .envelope {
+                width: 280px;
+                height: 200px;
+            }
+            
+            .envelope-flap {
+                border-left: 140px solid transparent;
+                border-right: 140px solid transparent;
+                border-top: 120px solid #ff8fb3;
+            }
+            
+            .envelope-back {
+                border-left: 140px solid transparent;
+                border-right: 140px solid transparent;
+                border-bottom: 120px solid #e85d8a;
+            }
+            
+            .envelope-heart {
+                font-size: 40px;
+            }
+            
+            .card-header h1 {
+                font-size: 1.8em;
+            }
+            
+            .card-body {
+                padding: 25px;
+                max-height: 300px;
+            }
+            
+            .message {
+                font-size: 0.95em;
+            }
+            
+            .counter-display {
+                gap: 10px;
+            }
+            
+            .counter-item {
+                min-width: 65px;
+                padding: 10px 15px;
+            }
+            
+            .counter-number {
+                font-size: 1.5em;
+            }
+            
+            .music-controls {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 15px;
+                gap: 10px;
+            }
+            
+            .volume-slider {
+                width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio oculto -->
+    <audio id="backgroundMusic" loop>
+        <source src="enamorado tuyo.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Estrellas de fondo -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Controles de música -->
+    <div class="music-controls" id="musicControls">
+        <div class="music-icon">🎵</div>
+        <button class="music-button" id="playPauseBtn" title="Pausar/Reproducir">▶</button>
+        <div class="volume-control">
+            <span style="color: white; font-size: 18px;">🔊</span>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+        </div>
+    </div>
+    
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <!-- Sobre -->
+        <div class="envelope">
+            <div class="envelope-base">
+                <div class="envelope-heart">♥</div>
+            </div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-back"></div>
+        </div>
+        
+        <div class="click-instruction">Haz clic para abrir ♥</div>
+        
+        <!-- Tarjeta -->
+        <div class="card">
+            <div class="floating-hearts">
+                <div class="floating-heart">♥</div>
+                <div class="floating-heart">♥</div>
+                <div class="floating-heart">♥</div>
+                <div class="floating-heart">♥</div>
+                <div class="floating-heart">♥</div>
+                <div class="floating-heart">♥</div>
+            </div>
+            
+            <div class="card-header">
+                <h1>Feliz San Valentín</h1>
+                <p>14 de Febrero, 2026</p>
+            </div>
+            
+            <div class="counter-section">
+                <div class="counter-title">Juntos desde el 11 de Enero de 2026</div>
+                <div class="counter-display">
+                    <div class="counter-item">
+                        <span class="counter-number" id="days">0</span>
+                        <span class="counter-label">Días</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" id="hours">0</span>
+                        <span class="counter-label">Horas</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" id="minutes">0</span>
+                        <span class="counter-label">Minutos</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" id="seconds">0</span>
+                        <span class="counter-label">Segundos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <div class="message">
+                    <p>Mi amor,</p>
+                    
+                    <p>En este día tan especial quiero que sepas que cada momento a tu lado ha sido un regalo que atesoro en lo más profundo de mi corazón. Desde el día en que llegaste a mi vida, todo cambió de una manera que jamás imaginé posible. Llenaste de color mis días grises, de música mis silencios, y de sentido cada despertar.</p>
+                    
+                    <p>Eres la razón por la que sonrío sin motivo aparente, la inspiración detrás de mis sueños más hermosos, y el refugio seguro al que siempre quiero volver. Tu risa es mi melodía favorita, tu mirada mi lugar preferido, y tus abrazos el hogar donde siempre quiero estar.</p>
+                    
+                    <p>Contigo he aprendido que el amor verdadero no se trata solo de los grandes gestos, sino de los pequeños detalles cotidianos: de tomar café juntos por las mañanas, de compartir nuestros sueños antes de dormir, de apoyarnos en los momentos difíciles y celebrar juntos cada victoria, por pequeña que sea.</p>
+                    
+                    <p>Gracias por amarme tal como soy, con mis virtudes y mis defectos, por tener la paciencia de comprenderme incluso cuando ni yo mismo me entiendo, y por elegirme cada día de la misma manera en que yo te elijo a ti. Gracias por ser mi compañero de aventuras, mi cómplice de risas, y mi apoyo incondicional.</p>
+                    
+                    <p>Hoy, mañana y siempre, quiero que sepas que mi amor por ti crece cada día más. Eres y serás siempre la persona más especial de mi vida, mi media naranja, mi alma gemela, mi todo.</p>
+                    
+                    <p>Te amo con cada latido de mi corazón, con cada fibra de mi ser, con una intensidad que las palabras apenas pueden expresar. Gracias por existir, gracias por estar aquí, gracias por amarnos.</p>
+                    
+                    <div class="signature">
+                        Con todo mi amor,<br>
+                        Tuyo para siempre ♥
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-footer">
+                ♥ Eres el amor de mi vida ♥
+                <div style="margin-top: 20px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <button onclick="window.location.href='corazones_amor.html'" style="background: linear-gradient(135deg, #ff6b9d 0%, #c73866 100%); color: white; border: none; padding: 12px 30px; font-size: 1.1em; border-radius: 50px; cursor: pointer; font-family: 'Georgia', serif; box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4); transition: all 0.3s ease;">
+                        💕 10 Razones
+                    </button>
+                    <button onclick="window.location.href='juego_disparo.html'" style="background: white; color: #c73866; border: 2px solid #ff6b9d; padding: 12px 30px; font-size: 1.1em; border-radius: 50px; cursor: pointer; font-family: 'Georgia', serif; box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4); transition: all 0.3s ease;">
+                        🎯 Jugar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear estrellas en el fondo
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 100;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        createStars();
+        
+        // Control de música
+        const audio = document.getElementById('backgroundMusic');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const musicControls = document.getElementById('musicControls');
+        let isPlaying = false;
+        
+        // Configurar volumen inicial
+        audio.volume = 0.7;
+        
+        // Botón play/pause
+        playPauseBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (isPlaying) {
+                audio.pause();
+                playPauseBtn.textContent = '▶';
+                isPlaying = false;
+            } else {
+                audio.play();
+                playPauseBtn.textContent = '⏸';
+                isPlaying = true;
+            }
+        });
+        
+        // Control de volumen
+        volumeSlider.addEventListener('input', function(e) {
+            e.stopPropagation();
+            audio.volume = this.value / 100;
+        });
+        
+        // Animación de apertura del sobre
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        
+        envelopeWrapper.addEventListener('click', function() {
+            if (!this.classList.contains('opened')) {
+                this.classList.add('opened');
+                
+                // Mostrar controles de música
+                setTimeout(() => {
+                    musicControls.classList.add('visible');
+                }, 1000);
+                
+                // Reproducir música automáticamente
+                audio.play().then(() => {
+                    isPlaying = true;
+                    playPauseBtn.textContent = '⏸';
+                }).catch(error => {
+                    // Si falla el autoplay, el usuario puede darle play manualmente
+                    console.log('Autoplay bloqueado, usa el botón de play');
+                });
+                
+                // Iniciar el contador cuando se abre el sobre
+                startCounter();
+            }
+        });
+        
+        // Contador desde el 11 de enero de 2026
+        function startCounter() {
+            const startDate = new Date('2026-01-11T00:00:00');
+            
+            function updateCounter() {
+                const now = new Date();
+                const diff = now - startDate;
+                
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            }
+            
+            updateCounter();
+            setInterval(updateCounter, 1000);
+        }
+    </script>
+</body>
+</html>
