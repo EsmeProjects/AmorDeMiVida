@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Razones por las que te amo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4e5 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .header h1 {
+            color: #c73866;
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header p {
+            color: #ff6b9d;
+            font-size: 1.3em;
+            font-style: italic;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hearts-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+        
+        .heart-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+            animation: floatIn 0.6s ease both;
+        }
+        
+        .heart-wrapper:nth-child(1) { animation-delay: 0.1s; }
+        .heart-wrapper:nth-child(2) { animation-delay: 0.2s; }
+        .heart-wrapper:nth-child(3) { animation-delay: 0.3s; }
+        .heart-wrapper:nth-child(4) { animation-delay: 0.4s; }
+        .heart-wrapper:nth-child(5) { animation-delay: 0.5s; }
+        .heart-wrapper:nth-child(6) { animation-delay: 0.6s; }
+        .heart-wrapper:nth-child(7) { animation-delay: 0.7s; }
+        .heart-wrapper:nth-child(8) { animation-delay: 0.8s; }
+        .heart-wrapper:nth-child(9) { animation-delay: 0.9s; }
+        .heart-wrapper:nth-child(10) { animation-delay: 1s; }
+        
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .heart-card {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .heart-wrapper.flipped .heart-card {
+            transform: rotateY(180deg);
+        }
+        
+        .heart-front,
+        .heart-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+        }
+        
+        .heart-front {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c73866 100%);
+            color: white;
+        }
+        
+        .heart-back {
+            background: white;
+            transform: rotateY(180deg);
+            border: 3px solid #ff6b9d;
+        }
+        
+        .heart-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .heart-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .heart-label {
+            font-size: 1.1em;
+            text-align: center;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        .heart-message {
+            color: #c73866;
+            font-size: 1.15em;
+            line-height: 1.6;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .close-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5em;
+            color: #ff6b9d;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 107, 157, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .close-icon:hover {
+            background: rgba(255, 107, 157, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            animation: fadeIn 2s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .footer-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c73866 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+        
+        .button.secondary {
+            background: white;
+            color: #c73866;
+            border: 2px solid #ff6b9d;
+        }
+        
+        .progress {
+            margin-top: 30px;
+            color: #c73866;
+            font-size: 1.2em;
+        }
+        
+        .progress-bar {
+            width: 300px;
+            height: 10px;
+            background: rgba(255, 107, 157, 0.2);
+            border-radius: 10px;
+            margin: 15px auto;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b9d 0%, #c73866 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        /* Floating hearts background */
+        .floating-hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-heart-bg {
+            position: absolute;
+            font-size: 30px;
+            color: rgba(255, 107, 157, 0.15);
+            animation: floatUpBg 15s infinite ease-in-out;
+        }
+        
+        .floating-heart-bg:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .floating-heart-bg:nth-child(2) { left: 20%; animation-delay: 2s; }
+        .floating-heart-bg:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .floating-heart-bg:nth-child(4) { left: 40%; animation-delay: 6s; }
+        .floating-heart-bg:nth-child(5) { left: 50%; animation-delay: 8s; }
+        .floating-heart-bg:nth-child(6) { left: 60%; animation-delay: 10s; }
+        .floating-heart-bg:nth-child(7) { left: 70%; animation-delay: 12s; }
+        .floating-heart-bg:nth-child(8) { left: 80%; animation-delay: 14s; }
+        
+        @keyframes floatUpBg {
+            0% {
+                bottom: -100px;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+                transform: translateX(50px) rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .hearts-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .heart-card {
+                height: 250px;
+            }
+            
+            .heart-icon {
+                font-size: 60px;
+            }
+            
+            .footer-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-hearts-bg">
+        <div class="floating-heart-bg">♥</div>
+        <div class="floating-heart-bg">♥</div>
+        <div class="floating-heart-bg">♥</div>
+        <div class="floating-heart-bg">♥</div>
+        <div class="floating-heart-bg">♥</div>
+        <div class="floating-heart-bg">♥</div>
+        <div class="floating-heart-bg">♥</div>
+        <div class="floating-heart-bg">♥</div>
+    </div>
+
+    <div class="header">
+        <h1>💕 10 Razones por las que te amo 💕</h1>
+        <p>Toca cada corazón para descubrir un mensaje especial</p>
+    </div>
+
+    <div class="hearts-container" id="heartsContainer">
+        <!-- Los corazones se generarán aquí -->
+    </div>
+
+    <div class="footer">
+        <div class="progress">
+            <span id="progressText">Corazones descubiertos: 0/10</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        
+        <div class="footer-buttons">
+            <button class="button" onclick="window.location.href='tarjeta_con_musica.html'">
+                💌 Ver tarjeta
+            </button>
+            <button class="button secondary" onclick="window.location.href='juego_disparo.html'">
+                🎯 Jugar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Frases de amor para cada corazón
+        const loveMessages = [
+            {
+                title: "Tu sonrisa",
+                message: "Tu sonrisa ilumina mis días más oscuros y hace que todo parezca posible. Es la razón por la que despierto feliz cada mañana."
+            },
+            {
+                title: "Tu forma de ser",
+                message: "Amo cada pequeño detalle de tu personalidad. Tu autenticidad y espontaneidad me hacen sentir afortunado de tenerte a mi lado."
+            },
+            {
+                title: "Cómo me entiendes",
+                message: "Tienes ese don especial de comprenderme incluso cuando no digo nada. Sabes lo que siento con solo mirarme, y eso es magia pura."
+            },
+            {
+                title: "Tu apoyo",
+                message: "Siempre estás ahí en los momentos buenos y en los difíciles. Tu apoyo incondicional me da la fuerza para enfrentar cualquier desafío."
+            },
+            {
+                title: "Nuestra complicidad",
+                message: "Esas miradas que solo nosotros entendemos, esas bromas internas, esos momentos compartidos... somos el equipo perfecto."
+            },
+            {
+                title: "Tu corazón",
+                message: "Tienes el corazón más hermoso y generoso que he conocido. Tu bondad y empatía hacia los demás me inspiran a ser mejor persona cada día."
+            },
+            {
+                title: "Nuestras aventuras",
+                message: "Cada momento a tu lado es una aventura única. Desde las cosas más simples hasta los grandes momentos, todo es especial contigo."
+            },
+            {
+                title: "Tu voz",
+                message: "Amo escuchar tu voz. Cuando hablas, cuando ríes, cuando cantas... cada sonido tuyo es música para mis oídos."
+            },
+            {
+                title: "Cómo me haces sentir",
+                message: "Me haces sentir amado, valorado y completo. Contigo soy la mejor versión de mí mismo, y eso no tiene precio."
+            },
+            {
+                title: "Nuestro futuro",
+                message: "Amo que puedo imaginar un futuro hermoso a tu lado. Cada sueño que tengo te incluye, porque tú eres mi presente y mi siempre."
+            }
+        ];
+
+        let discoveredHearts = 0;
+
+        // Crear corazones
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            
+            loveMessages.forEach((msg, index) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'heart-wrapper';
+                wrapper.onclick = () => flipHeart(wrapper);
+                
+                wrapper.innerHTML = `
+                    <div class="heart-card">
+                        <div class="heart-front">
+                            <div class="heart-icon">♥</div>
+                            <div class="heart-number">${index + 1}</div>
+                            <div class="heart-label">Tócame para leer</div>
+                        </div>
+                        <div class="heart-back">
+                            <div class="close-icon" onclick="event.stopPropagation(); flipHeart(this.closest('.heart-wrapper'))">×</div>
+                            <h3 style="color: #ff6b9d; margin-bottom: 20px; font-size: 1.5em;">${msg.title}</h3>
+                            <p class="heart-message">${msg.message}</p>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(wrapper);
+            });
+        }
+
+        // Voltear corazón
+        function flipHeart(wrapper) {
+            const wasFlipped = wrapper.classList.contains('flipped');
+            wrapper.classList.toggle('flipped');
+            
+            if (!wasFlipped) {
+                discoveredHearts++;
+                updateProgress();
+            } else {
+                discoveredHearts--;
+                updateProgress();
+            }
+        }
+
+        // Actualizar progreso
+        function updateProgress() {
+            document.getElementById('progressText').textContent = `Corazones descubiertos: ${discoveredHearts}/10`;
+            document.getElementById('progressFill').style.width = (discoveredHearts * 10) + '%';
+            
+            // Confeti cuando descubren todos
+            if (discoveredHearts === 10) {
+                setTimeout(() => {
+                    alert('🎉 ¡Has descubierto todos los corazones! Gracias por tomarte el tiempo de leer cada razón por la que te amo. ¡Eres increíble! 💕');
+                }, 500);
+            }
+        }
+
+        // Inicializar
+        createHearts();
+    </script>
+</body>
+</html>
